@@ -5,6 +5,7 @@ Free Claude skills, one folder per style. Each skill is a `SKILL.md` that Claude
 | Skill | What it makes |
 |---|---|
 | [short-2d-in-3d](short-2d-in-3d/) | 30 to 45 s vertical "2D in 3D" Shorts: flat 2D puppet characters acting inside real 3D sets, rendered with three.js in headless Chrome from one story.json |
+| [anime-edit](anime-edit/) | Anime fight edits and AMVs from footage and a song, up to pro fan-edit level: moving side captions, text behind the character, glowing tracked eyes, lightning, RIFE slow motion, depth parallax |
 | [roblox-vfx](roblox-vfx/) | Roblox combat VFX: measure a reference, use free packs whole, time and layer the hit, prove it on the export |
 
 ## Use a skill
