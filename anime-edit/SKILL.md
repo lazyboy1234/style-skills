@@ -3,7 +3,7 @@ name: anime-edit
 description: Direct and render anime fight edits, AMVs, fan edits, contest entries and Shorts from anime footage, a song and SFX, up to pro fan-edit level. Use for anime edits, beat and accent sync, same-song remakes, big kinetic captions and lyric slams, text behind the character, subject cutouts and background plates, glowing tracked eyes, lightning behind a character, flash stutters, radial whip-ins, ink and B&W switches, eased push on holds, RIFE slow motion, depth parallax, recreating a reference edit frame by frame, motion-design callouts (pills, arrows, rings, stamps) over anime clips, Gojo, Toji or Sukuna edits. Pick an idea, cut on music accents, layer it, then verify the exported video.
 ---
 
-# Anime edit (v4)
+# Anime edit (v5)
 
 Start with the image the viewer should remember, set it up early, change its meaning in the fight, and let the last shot show what changed. v4 adds the layer tools of a pro fan edit (text behind the subject, tracked eye glow, lightning behind the body, whip-ins, kinetic type). An edit does not have to use them all; use them when the idea or the owner's reference asks for that level.
 
@@ -36,25 +36,29 @@ Routes:
 
 Watch the footage and listen to the song yourself; make your own contact sheets and timings. Write five concepts that differ in kind (time, space or camera, sound, the frame itself, a broken rule), each one sentence: the remembered image, who has control, the one technique. Strike the first idea and every stock move for this fight (glass cracks, flash on every hit, generic slow-mo payoff, anything copied from an example). Pick the one only this footage and song can make, then choose tools for it. Write the five and the reasons at the top of the plan. [Creative direction](references/creative-direction.md) covers story, framing, holds and sound.
 
-## 2. Captions: moving, beside the subject, big enough (owner: "I still don't like how static the placement of the text is", "the word size is not big enough")
+## 2. Captions: every word, mixed fonts, a new spot every shot (owner, v5: "if you do captions you gotta do every word and you gotta change up the font to be creative", "we need to create a better tool with a stronger font")
 
-Default preset: **`kinetic_side`**. Text never sits in one fixed spot. Details, other presets and sizes: [captions](references/captions.md).
+Use `scripts/captions_v5.py` for every captioned edit. The bar is Clinjo's AE edit: word groups built on one word at a time beside the face, a gold heavy serif italic for small words, heavy white caps for the rest, a big condensed or gothic hero word with chrome or a red extrude. Three commands:
 
-- **Placement.** Words go in negative space beside the subject (subject matte, else the largest empty region) and the spot changes every shot and every word group. Words may tuck behind the subject where they overlap it, never cover it or the face; a block the subject moves over is re-placed.
-- **Motion.** Every word enters with motion (slide plus directional blur, scale pop, small rotation, staggered by its own onset), drifts while it holds, and exits with motion (slide, blur, fade). No word pops on and sits still.
-- **Sizes by role** (cap height as a share of frame height):
+```bash
+UVC='uv run -q --with numpy --with opencv-python-headless<5 --with pillow --with onnxruntime'
+# 1. word timings (skip when the round gives you a words file); --lyrics force-aligns your lyric text
+uv run -q --with faster-whisper scripts/captions_v5.py words SONG.wav -o work/words.json [--lyrics lyrics.txt]
+# 2. caption layer: ProRes 4444 with alpha + placements.json (+ comp.mp4 for review)
+$UVC scripts/captions_v5.py render --words work/words.json --video PICTURE.mp4 -o work/cap \
+    [--style clinjo|cursed] [--cuts shots.json] [--offset SONG_SECONDS_AT_PICTURE_START] [--audio SONG.wav] --comp
+# 3. the gate: must print RESULT: PASS
+$UVC scripts/captions_v5.py check work/cap
+```
 
-| Role | `kinetic_side` (default) | `lyric_slam` (one sung word at a time, for a drop or a title) |
-|---|---|---|
-| filler | 2.7% | 14% (9:16 8%) |
-| main | 5.5% | 14% (9:16 8%) |
-| hero (1-3 per edit) | 8%, about 3x filler | 28% (9:16 14%) |
-| slam | 14% | up to 60% (9:16 25%) |
+Run `check` on the same machine that rendered the layer. A ProRes 4444 layer encoded by one machine's ffmpeg can decode as empty on another, and then every word reads as a MISS.
 
-- Appear on the frame that holds the onset or up to 1 frame before; never later. Hold at least 4 frames at 30 fps. Text on 60%+ of frames in captioned sections.
-- Caption only words actually heard, text the owner asks for, or context the picture cannot show. Never isolated labels (BLIND, STILL, HUNT) in place of editing; the action must read muted with no text.
-- Fonts ship in `assets/fonts/` (OFL). `kinetic_side` keeps the case of the words (like the reference); `lyric_slam` is ALL CAPS with a black stroke.
-- Render with the `kinetic` layer (`kinetic.py`, `"preset": "kinetic_side"`); prove it with `capcheck.py OUT.mp4 words.json --preset kinetic_side --faces` (OCR on the rendered file). capcheck FAILs **STATIC** when more than 60% of the captioned frames show their text in one spot.
+- **Every sung word.** Coverage is the default and cannot be turned off: each word builds on at its own onset (2 frames early) and stays until its group exits; a word still sung across a cut is shown again in the next shot. `check` reads the rendered alpha and FAILs any sung word without ink at its onset and mid-point, and any frame inside a sung word with no caption at all.
+- **Fonts mixed by role** (all OFL, `assets/fonts/`): filler = Merriweather Black Italic, gold glow; main = Montserrat Black caps, white with glow; hero = Anton chrome, Bebas Neue grunge, Dela Gothic One red extrude, Archivo Black chrome, cycling group by group; slam (the two longest held words) = Dela Gothic One or Anton at 19-23% of the height. A `role` in words.json overrides. `check` FAILs under 3 fonts.
+- **Placement per shot.** isnet-anime subject matte plus the anime face cascade make a cost map; the block goes in the empty space beside the subject, aligned toward it, away from the last three spots and out of the centre band. Every group keeps its drift, pop, shake and exit travel plus a 4% margin from each edge, so no letter leaves the frame. Hero groups on a clear subject go behind it every other time: the letters are cut by a per-frame matte only on frames where the subject hides at most 18% of them; past that the word is drawn in front (hard limit 20%, measured on the rendered layer). `check` FAILs fewer than 4 of 9 grid cells, one cell over 45% of groups, front words on a face, OCCLUDED (a behind word showing under 80% of its letters), or OFFFRAME (letters past an edge while visible).
+- **Motion** (Clinjo): words fade in with blur and a small rise, small gold words slide in from the side, hero words pop 1.45 to 1.0 with a back ease and a 2-frame shake, the group drifts away from the subject while it holds, and it exits with blur, fade and a lift, side whip or scale-out in at most 4 frames, only after its last word is sung (no room = hard cut). One group on screen at a time. `check` FAILs OVERLAP (two groups on one frame) and GHOST (a word half-transparent for over 6 frames at entry or exit), read from `trace.json`, which render writes next to the layer.
+- Overlay the layer last: `ffmpeg -i PICTURE.mp4 -i work/cap/captions.mov -filter_complex overlay ...` (`--comp` does this). Never print the lyrics; print single words and timings only.
+- The older `kinetic` layer (`kinetic.py`, presets `kinetic_side`, `lyric_slam`) and `capcheck.py` (OCR) still work for one-word slams and titles: [captions](references/captions.md).
 
 ## 3. Cuts: on accents, never late (owner: "the cuts feel a bit off")
 

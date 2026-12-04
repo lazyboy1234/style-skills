@@ -170,7 +170,8 @@ anime-edit/
 
 - Inspiration and bar: Clinjo AE, *"Can AI Replace Video Editors?"*, and FicTic Edits, "The Big Three".
 - Anime face detection: [`lbpcascade_animeface`](https://github.com/nagadomi/lbpcascade_animeface) by nagadomi (MIT).
-- Fonts: Montserrat, Anton, Bebas Neue, Oswald, Poppins, Cinzel, Playfair Display, UnifrakturMaguntia from [google/fonts](https://github.com/google/fonts) (SIL OFL 1.1, licences in `assets/fonts/licenses/`).
+- Fonts: Montserrat, Anton, Bebas Neue, Oswald, Poppins, Cinzel, Playfair Display, UnifrakturMaguntia, and for the v5 caption kit Merriweather (variable italic, unmodified), Dela Gothic One and Archivo Black from [google/fonts](https://github.com/google/fonts) (SIL OFL 1.1, licences in `assets/fonts/licenses/`). The v5 files come from the google/fonts commit pinned in OpenMotion's font catalog.
+- v5 caption tool (`scripts/captions_v5.py`): the font catalog approach (pinned upstream file, licence, role and mood tags, Archivo Black and Bebas Neue picks) and the native-captions-over-picture rule follow [OpenMotion](https://github.com/nexu-io/openmotion) by nexu-io (Apache-2.0).
 - Models and tools fetched by `setup.sh` (not vendored): isnet-anime (SkyTNT, Apache-2.0) via rembg (MIT), SAM 2.1 (Meta, Apache-2.0), beat_this (CPJKU, MIT), imgutils (deepghs, MIT), RapidOCR (Apache-2.0), rife-ncnn-vulkan (MIT), Depth Anything V2 Small (Apache-2.0), gl-transitions (MIT), moderngl (MIT), Real-ESRGAN ncnn (BSD-3). Non-commercial models (MatAnyone, CoTracker, Depth Anything V2 Base/Large) are never used.
 - Frames above: *Jujutsu Kaisen* (Gege Akutami / MAPPA), from the three Round 4 edits.
 - Built and tested on the **Mr Super** channel on YouTube ([@mrsuper.claude](https://www.youtube.com/@mrsuper.claude)), where AI models battle with the same free skill. Comment who you think did best for the cost, and wait for the next video.
