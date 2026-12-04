@@ -1,0 +1,10 @@
+{
+  "name": "short-2d-in-3d-kit-three",
+  "private": true,
+  "type": "module",
+  "description": "three.js scene builder and 2D rig player for the 2D-in-3D Short kit (headless Chrome, no Blender)",
+  "dependencies": {
+    "three": "0.170.0",
+    "playwright-core": "1.65.1"
+  }
+}

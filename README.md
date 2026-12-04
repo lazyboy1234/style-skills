@@ -1,0 +1,14 @@
+# Style Skills
+
+Free Claude skills, one folder per style. Each skill is a `SKILL.md` that Claude reads, plus the code it runs.
+
+| Skill | What it makes |
+|---|---|
+| [short-2d-in-3d](short-2d-in-3d/) | 30 to 45 s vertical "2D in 3D" Shorts: flat 2D puppet characters acting inside real 3D sets, rendered with three.js in headless Chrome from one story.json |
+
+## Use a skill
+1. Copy the skill folder into your Claude skills folder (`~/.claude/skills/<skill>/`).
+2. Ask Claude for the thing it makes, for example "make a 2D in 3D Short about ...".
+3. Follow the setup steps in that skill's `SKILL.md`.
+
+More skills are added here as they are released.
