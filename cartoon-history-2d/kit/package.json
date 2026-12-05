@@ -1,0 +1,9 @@
+{
+  "name": "cartoon-history-2d-kit",
+  "private": true,
+  "type": "module",
+  "description": "Canvas 2D house-style helpers and a headless Chromium frame renderer for 2D cartoon history Shorts (drawn in code only)",
+  "dependencies": {
+    "playwright-core": "1.65.1"
+  }
+}

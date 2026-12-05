@@ -1,0 +1,68 @@
+{
+  "fps": 30,
+  "duration": 11.4,
+  "captions": { "red": ["KILL", "PURPLE"], "big": ["BRILLIANT"] },
+  "cast": {
+    "duke": {
+      "body": { "shape": "bell", "fill": "#3F6E58", "sash": "#C9A447" },
+      "hair": { "style": "clumps", "color": "#6B4A33" },
+      "hat": { "kind": "crown", "jewel": "#3E7FD0" }
+    },
+    "cook": {
+      "body": { "shape": "bottle", "fill": "#F2EEE6", "w": 230, "h": 330 },
+      "hair": { "style": "curls", "color": "#4A3628" },
+      "hat": "toque"
+    },
+    "taster": {
+      "body": { "shape": "bell", "fill": "#5E7A3A", "apron": ["#2F5C8A", "#EFE2C4"] },
+      "hair": { "style": "clumps", "color": "#8A5A3C" },
+      "hat": { "kind": "cap", "color": "#4B5A2E" }
+    }
+  },
+  "shots": [
+    {
+      "start": 0.0, "end": 2.9,
+      "bg": { "type": "room", "pattern": "diamond", "pillars": [150, 930] },
+      "cam": { "push": 0.06, "focus": [540, 1000] },
+      "chars": [
+        { "id": "duke", "x": 540, "y": 1580, "s": 1.15, "face": "neutral",
+          "keys": [ { "t": 0.8, "look": [0.6, 0.4] }, { "t": 2.2, "face": "shock", "pose": "shrug" } ] }
+      ],
+      "fg": [
+        { "type": "table", "y": 1440 },
+        { "type": "bowl", "x": 700, "y": 1560, "s": 1.1, "t0": 1.5, "emblem": "#C9A447" }
+      ]
+    },
+    {
+      "start": 2.9, "end": 5.27,
+      "bg": { "type": "black" },
+      "cam": { "push": 0.05, "focus": [540, 1100] },
+      "transition": { "type": "spin", "dur": 0.25 },
+      "chars": [
+        { "id": "cook", "x": 290, "y": 1520, "s": 0.9, "seed": 1, "enter": 0.2, "face": "neutral", "keys": [ { "t": 1.8, "face": "smug" } ] },
+        { "id": "cook", "x": 540, "y": 1560, "s": 0.95, "seed": 2, "enter": 0.7, "face": "neutral", "keys": [ { "t": 1.8, "face": "smug", "pose": "point" } ] },
+        { "id": "cook", "x": 790, "y": 1520, "s": 0.9, "seed": 3, "flip": true, "enter": 1.2, "face": "neutral", "keys": [ { "t": 1.8, "face": "smug" } ] }
+      ]
+    },
+    {
+      "start": 5.27, "end": 8.25,
+      "bg": { "type": "swirl" },
+      "cam": { "push": 0.05, "focus": [540, 1050] },
+      "chars": [
+        { "id": "taster", "x": 540, "y": 1600, "s": 1.15, "pose": "hips", "face": "neutral",
+          "keys": [ { "t": 1.2, "pose": "point", "face": "smug" }, { "t": 2.5, "pose": "cheer", "face": "wink" } ] }
+      ]
+    },
+    {
+      "start": 8.25, "end": 11.4,
+      "bg": { "type": "room", "pattern": "swirl", "pillars": [140, 940], "seed": 11 },
+      "cam": { "push": 0.06, "focus": [540, 1050] },
+      "chars": [
+        { "id": "taster", "x": 540, "y": 1620, "s": 1.1, "face": "neutral",
+          "armR": { "ang": 1.05, "len": 115, "hold": { "type": "bowl", "s": 0.55, "emblem": "#C9A447" } },
+          "keys": [ { "t": 1.0, "look": [0.6, 0.3] }, { "t": 1.4, "face": "happy" }, { "t": 2.3, "face": "dizzy", "flood": "poison" } ] }
+      ],
+      "flood": { "t": 2.7, "color": "dread", "amt": 0.35 }
+    }
+  ]
+}
