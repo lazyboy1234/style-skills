@@ -29,8 +29,7 @@ Owner, 2026-12-02, in order:
   color filter if you need to do sonething on the beat" and "even the temp rising is a good like clip".
 - v6 to v7: "add ing some captiosn like they don't wanna love me like taht", then "do word by word center coolvetica
   bold big font size".
-- After v8: "now that I guided you on this now make this a full creative skill for it get new clips make the mr super
-  video new clips dn all new. format new song".
+- After v8: distilled the workflow into a reusable creative skill built for fresh footage, a new song, and a new format on every edit.
 - Gojo vs Toji remake: "there is no captios there is no color effect" and "use the same music actually as before".
   Keep the exact song window on this revision and make the color transitions visible on the export. Each design
   needs a recognizable idea that returns at the payoff. Captions wanted on an instrumental follow section 9.

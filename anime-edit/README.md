@@ -14,7 +14,7 @@
   renders, then checks the exported video. Free tools only, on a normal Mac.</b>
 </p>
 
-v3 was the skill all three models used in Round 4 on the **Mr Super** channel. v4 is the upgrade that makes a pro fan edit possible.
+v3 was the skill evaluated across three Claude models in Round 4. v4 is the upgrade that adds pro fan-edit compositing, kinetic captions, and automated verification.
 
 ---
 
@@ -105,7 +105,7 @@ cp -R style-skills/anime-edit ~/.claude/skills/anime-edit
 cd ~/.claude/skills/anime-edit && bash setup.sh --extras matte,eyes,beats,ocr && python3 scripts/doctor.py
 ```
 
-Claude Code picks up the skill automatically. If you already have an older version in `~/.claude/skills/anime-edit`, move it out first. Then open Claude Code in a folder with your clips and a song and say the prompt from the episode:
+Claude Code picks up the skill automatically. If you already have an older version in `~/.claude/skills/anime-edit`, move it out first. Then open Claude Code in a folder with your clips and a song and run the evaluation prompt:
 
 ```text
 Use all available tools, including 3D, to make the best anime edit.
@@ -162,8 +162,8 @@ anime-edit/
 
 ## Earlier versions
 
-- [anime-edit](https://github.com/lazyboy1234/anime-edit) (v1, Round 1)
-- [anime-edit-v2](https://github.com/lazyboy1234/anime-edit-v2) (v2, Opus's Kintsugi edit and the cut, sync and caption checks)
+- **v1 (Round 1):** initial beat-grid editing workflow (archived).
+- **v2:** Kintsugi edit and automated cut, sync, and caption verification checks (archived).
 - [anime-edit-v3](https://github.com/lazyboy1234/anime-edit-v3) (v3, the divergence step; used in Round 4)
 
 ## Credits
@@ -174,7 +174,7 @@ anime-edit/
 - v5 caption tool (`scripts/captions_v5.py`): the font catalog approach (pinned upstream file, licence, role and mood tags, Archivo Black and Bebas Neue picks) and the native-captions-over-picture rule follow [OpenMotion](https://github.com/nexu-io/openmotion) by nexu-io (Apache-2.0).
 - Models and tools fetched by `setup.sh` (not vendored): isnet-anime (SkyTNT, Apache-2.0) via rembg (MIT), SAM 2.1 (Meta, Apache-2.0), beat_this (CPJKU, MIT), imgutils (deepghs, MIT), RapidOCR (Apache-2.0), rife-ncnn-vulkan (MIT), Depth Anything V2 Small (Apache-2.0), gl-transitions (MIT), moderngl (MIT), Real-ESRGAN ncnn (BSD-3). Non-commercial models (MatAnyone, CoTracker, Depth Anything V2 Base/Large) are never used.
 - Frames above: *Jujutsu Kaisen* (Gege Akutami / MAPPA), from the three Round 4 edits.
-- Built and tested on the **Mr Super** channel on YouTube ([reference edit channel](https://www.youtube.com/reference edit channel)), where AI models battle with the same free skill. Comment who you think did best for the cost, and wait for the next video.
+- Built and benchmarked as an open multi-model evaluation workflow comparing LLM editing quality, visual divergence, and API cost under identical inputs.
 
 ## License
 

@@ -1,6 +1,6 @@
 # Contest mode
 
-Use when several editors (people or models) make entries from the same inputs and a host episode compares them, such as a Mr Super contest.
+Use when several editors (people or models) make entries from the same inputs and a benchmark comparison evaluates them.
 
 ## Shared brief (give every entrant the same one)
 - Share the footage, song window, deliverable length, aspect ratio, frame rate, tools and any owner-set deadline. Give each editor the requested effort and enough time for a rough cut, a meaningful alternative and a revision. Record time spent separately from the running time of the video.
@@ -16,7 +16,7 @@ The owner asked for “I need time to process each edit” and “give an opinio
 1. Open on the approved hook and state the common assignment.
 2. Introduce each entrant immediately before its own film. Say the name and version aloud. Give its release, one plain strength and a brief price comparison using dated sources. Keep the name on screen long enough to read.
 3. Play the whole film with its own sound. Let the last image and sound settle before the host speaks. Give a first-person opinion immediately afterward. Return to a particular moment in the submitted film to show what earned the reaction, including a weakness when the host sees one. Bring in the next editor only after that idea lands.
-4. Write the verdict after seeing the exact final submissions. Ground it in a visible event, an editing choice or an audible cue. The editor's working time and the episode's running time are separate. For Mr Super's December director's cut the owner asked for four to five minutes to process all three films.
+4. Write the verdict after seeing the exact final submissions. Ground it in a visible event, an editing choice or an audible cue. The editor's working time and the episode's running time are separate. For a multi-entry director's cut, allow four to five minutes to process all three films.
 5. If a different brief explicitly requests logos only or matched excerpts, build that presentation from the agreed logos or shared action. Refer back to the full-submission evidence for any judgement.
 
 ## Inventing a shot
